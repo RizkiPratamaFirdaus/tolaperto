@@ -1,0 +1,7 @@
+TO, LAPER TO v5.9
+- Perhitungan saldo harian, sepanjang waktu, dan bulanan memakai helper nominal tervalidasi yang sama. Nilai non-numerik/negatif yang tidak valid tidak merusak total.
+- Reminder sarapan diubah menjadi 07.00 WIB pada hari kerja.
+- Migration Supabase baru menambahkan update saldo untuk Yanto pukul 06.45 dan 19.00 WIB pada Senin–Jumat.
+- Sabtu–Minggu pukul 09.00 WIB hanya mengirim notifikasi kepada Yanto untuk karyawan yang masih memiliki kekurangan pembayaran.
+- Semua jadwal dijalankan server-side melalui pg_cron dan masuk ke push_queue agar tidak bergantung pada browser terbuka.
+- Tidak mengubah data transaksi atau kredensial Supabase.

@@ -1,0 +1,7 @@
+TO, LAPER TO v5.8
+- Fast navigation: perpindahan menu tidak menunggu network.
+- Background refresh dijalankan setelah navigasi bila data stale.
+- Header install PWA menjadi icon-only download di samping Cart.
+- Popup tutorial install Android + iOS dibuat singkat.
+- Fix wordmark huruf terakhir terpotong.
+- Filter tanggal pada riwayat pesanan karyawan.

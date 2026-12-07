@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0a6841" />
+  <meta name="description" content="To, Laper To — Ga laper juga bisa pesen kok." />
+  <meta name="application-name" content="To, Laper To" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="To, Laper To" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>To, Laper To</title>
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261207-v59" />
+  <link rel="apple-touch-startup-image" href="ios-splash/750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" />
+  <link rel="apple-touch-startup-image" href="ios-splash/1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="ios-splash/1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="ios-splash/1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="ios-splash/1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="ios-splash/1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+  <script>
+    (() => {
+      const local = ['localhost','127.0.0.1','::1'].includes(location.hostname);
+      if (!(location.protocol === 'https:' || (location.protocol === 'http:' && local))) return;
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = './manifest.webmanifest?v=20261207-v59';
+      document.head.appendChild(link);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261207-v59" />
+  <link rel="stylesheet" href="notification-addon.css?v=20261207-v59" />
+  <link rel="stylesheet" href="install-helper.css?v=20261207-v59" />
+</head>
+<body>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <main id="app">
+    <section class="boot-card boot-branded">
+      <img src="assets/logo-to-laper-to.png?v=5.0" class="boot-logo" alt="To, Laper To" />
+      <div class="spinner"></div>
+      <p>Menyiapkan pesananmu…</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="config.js?v=20261207-v59"></script>
+  <script src="supabase-singleton.js?v=20261207-v59"></script>
+  <script src="push-config.js?v=20261207-v59"></script>
+  <script src="pwa.js?v=20261207-v59"></script>
+  <script src="app.js?v=20261207-v59"></script>
+  <script src="web-push-addon.js?v=20261207-v59"></script>
+  <script src="native-push-addon.js?v=20261207-v59"></script>
+  <script src="notification-addon.js?v=20261207-v59"></script>
+  <script src="install-helper.js?v=20261207-v59"></script>
+
+</body>
+</html>

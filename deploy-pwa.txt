@@ -1,0 +1,12 @@
+TO, LAPER TO - PWA STATIC HOST READY
+
+Host yang didukung: Cloudflare Pages, Netlify, GitHub Pages (root/custom domain), dan static hosting HTTPS yang tidak memblokir Service Worker.
+
+Untuk deployment Cloudflare Pages, ikuti CLOUDFLARE_PAGES_DEPLOY.md. Upload seluruh isi folder ke root situs.
+
+Sesudah domain berubah:
+1. Buka /pwa-check-final.html dan pastikan manifest valid serta swActive=true.
+2. Perbarui Supabase Auth Site URL dan Redirect URL.
+3. Setiap user harus login dan mengaktifkan push kembali karena Web Push subscription terikat pada origin.
+4. Supabase backend dan Edge Function push-dispatch tetap diperlukan.
+5. Jangan upload service-role key atau Firebase Admin service-account JSON ke folder publik.

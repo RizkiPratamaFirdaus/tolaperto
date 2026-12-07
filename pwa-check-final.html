@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>To, Laper To — PWA Check</title></head>
+<body style="font-family:system-ui;padding:20px;max-width:780px;margin:auto">
+<h2>To, Laper To — PWA Check</h2><pre id="out">Memeriksa...</pre>
+<script>
+(async()=>{
+  const o={
+    url:location.href,
+    secureContext:isSecureContext,
+    protocol:location.protocol,
+    serviceWorkerSupported:'serviceWorker' in navigator,
+    standalone:matchMedia('(display-mode: standalone)').matches || navigator.standalone===true,
+    userAgent:navigator.userAgent
+  };
+  try{
+    const r=await fetch('/manifest.webmanifest?v=20260915-netlify2',{cache:'no-store'});
+    o.manifestStatus=r.status;
+    o.manifestContentType=r.headers.get('content-type');
+    const t=await r.text();
+    o.manifestFirst120=t.slice(0,120);
+    try{
+      const m=JSON.parse(t);
+      o.manifestValid=true;
+      o.manifest={name:m.name,short_name:m.short_name,start_url:m.start_url,scope:m.scope,display:m.display,icons:m.icons};
+    }catch(e){o.manifestValid=false;o.manifestParseError=e.message}
+  }catch(e){o.manifestFetchError=e.message}
+
+  for(const size of [192,512]){
+    try{
+      const r=await fetch(`/icons/icon-${size}.png`,{cache:'no-store'});
+      o[`icon${size}Status`]=r.status;
+      o[`icon${size}ContentType`]=r.headers.get('content-type');
+    }catch(e){o[`icon${size}Error`]=e.message}
+  }
+
+  try{
+    const reg=await navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'});
+    await navigator.serviceWorker.ready;
+    o.swActive=!!reg.active;
+    o.swScript=reg.active?.scriptURL||'';
+    o.swScope=reg.scope||'';
+  }catch(e){o.swError=e.message}
+
+  o.installabilityStaticPass = !!(
+    o.secureContext &&
+    o.manifestStatus===200 &&
+    o.manifestValid &&
+    o.swActive &&
+    o.icon192Status===200 &&
+    o.icon512Status===200
+  );
+  document.getElementById('out').textContent=JSON.stringify(o,null,2);
+})();
+</script></body></html>

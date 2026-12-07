@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>To, Laper To — PWA Check</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;background:#fff9eb;color:#173c2f}h1{color:#0b6b45}.card{background:white;border:1px solid #e7e1d4;border-radius:14px;padding:16px;margin:12px 0}.ok{color:#08783e}.bad{color:#b42318}.warn{color:#a15c00}code{word-break:break-all}.btn{border:0;border-radius:10px;background:#0b6b45;color:#fff;padding:10px 14px;font-weight:700;cursor:pointer}li{margin:8px 0}
+</style>
+</head>
+<body>
+<h1>To, Laper To — PWA Check</h1>
+<p>Halaman diagnosis. Tidak perlu dibuka untuk pemakaian normal.</p>
+<div class="card"><button class="btn" id="run">Cek ulang</button><ul id="out"></ul></div>
+<script>
+(async()=>{
+ const out=document.getElementById('out');
+ function line(label,value,kind='ok'){const li=document.createElement('li');li.className=kind;li.innerHTML=`<b>${label}:</b> <code>${String(value).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</code>`;out.appendChild(li)}
+ async function check(){out.innerHTML='';
+  line('Origin',location.origin,location.protocol==='https:'||location.hostname==='localhost'?'ok':'bad');
+  line('Secure context',isSecureContext,isSecureContext?'ok':'bad');
+  line('Service Worker API','serviceWorker' in navigator,'serviceWorker' in navigator?'ok':'bad');
+  line('Push API','PushManager' in window,'PushManager' in window?'ok':'warn');
+  line('Notification API','Notification' in window,'Notification' in window?'ok':'warn');
+  if('Notification' in window) line('Izin notifikasi',Notification.permission,Notification.permission==='granted'?'ok':'warn');
+  try{const r=await fetch('/manifest.webmanifest?diag='+Date.now(),{cache:'no-store'});line('Manifest HTTP',r.status,r.ok?'ok':'bad');line('Manifest Content-Type',r.headers.get('content-type')||'-',(r.headers.get('content-type')||'').includes('manifest')||(r.headers.get('content-type')||'').includes('json')?'ok':'warn');const j=await r.json();line('Manifest start_url',j.start_url||'-',j.start_url==='/'?'ok':'warn');line('Manifest scope',j.scope||'-',j.scope==='/'?'ok':'warn');line('Icon 192',!!j.icons?.find(x=>x.sizes==='192x192'),j.icons?.find(x=>x.sizes==='192x192')?'ok':'bad');line('Icon 512',!!j.icons?.find(x=>x.sizes==='512x512'),j.icons?.find(x=>x.sizes==='512x512')?'ok':'bad')}catch(e){line('Manifest error',e,'bad')}
+  if('serviceWorker' in navigator){try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});await navigator.serviceWorker.ready;line('SW scope',reg.scope,'ok');line('SW active',reg.active?.scriptURL||reg.waiting?.scriptURL||reg.installing?.scriptURL||'-',reg.active?'ok':'warn');line('Page controlled',!!navigator.serviceWorker.controller,navigator.serviceWorker.controller?'ok':'warn');if('PushManager' in window){const sub=await reg.pushManager.getSubscription();line('Web Push subscription',sub?'Terdaftar':'Belum terdaftar',sub?'ok':'warn')}}catch(e){line('Service Worker error',e,'bad')}}
+ }
+ document.getElementById('run').onclick=check;await check();
+})();
+</script>
+</body>
+</html>
